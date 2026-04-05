@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JELLYVINZ STORE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --deep-ocean: #0a192f;
+            --ocean-blue: #112240;
+            --neon-blue: #64ffda;
+            --jellyfish-pink: #f06292;
+            --bubble-white: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--deep-ocean);
+            color: #e6f1ff;
+            font-family: 'Kanit', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-image: radial-gradient(circle at 50% 50%, #112240 0%, #0a192f 100%);
+            overflow-x: hidden;
+        }
+
+        /* Animation ฟองอากาศ */
+        .bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* 100% CONSTANT: Badges (ปุ่มกลมเล็กๆ ด้านบน) */
+        .badges-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px 0;
+        }
+        .badge-item {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            animation: pulse 2s infinite;
+        }
+
+        /* 100% CONSTANT: Header Structure */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .shop-name {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+            margin-bottom: 10px;
+        }
+        .shop-tagline {
+            font-size: 1.1rem;
+            color: #8892b0;
+        }
+
+        /* 100% CONSTANT: Status Bar (แถบเช็คคิว) */
+        .status-bar {
+            background: var(--ocean-blue);
+            width: 80%;
+            max-width: 600px;
+            margin: 20px auto;
+            border-radius: 20px;
+            padding: 5px;
+            border: 1px solid var(--bubble-white);
+            display: flex;
+            align-items: center;
+        }
+        .status-fill {
+            height: 10px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--jellyfish-pink));
+            border-radius: 10px;
+            width: 65%; /* สมมติค่าคิว */
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        /* 100% CONSTANT: ปุ่มเช็คคิวงานแบบเส้นประ */
+        .queue-btn-dashed {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            padding: 15px 30px;
+            border: 2px dashed var(--neon-blue);
+            color: var(--neon-blue);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s;
+            background: transparent;
+        }
+        .queue-btn-dashed:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: scale(1.05);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        section {
+            background: var(--ocean-blue);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--neon-blue);
+            transition: 0.3s;
+        }
+        section:hover { transform: translateY(-5px); }
+
+        h2 { color: var(--jellyfish-pink); border-bottom: 1px solid var(--bubble-white); padding-bottom: 10px; }
+        
+        .grid-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .link-card {
+            background: var(--bubble-white);
+            padding: 15px;
+            text-align: center;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .price-list { list-style: none; padding: 0; }
+        .price-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="badges-container">
+        <div class="badge-item"></div>
+        <div class="badge-item" style="background:var(--jellyfish-pink); box-shadow: 0 0 10px var(--jellyfish-pink);"></div>
+        <div class="badge-item"></div>
+    </div>
+
+    <header>
+        <div class="shop-name">JELLYVINZ STORE</div>
+        <div class="shop-tagline">วินซ์รับทำป้าย กลุ่มเกี่ยวกับงานป้าย ทำบอทไลน์และเว็บนะค้าบ⭐️</div>
+    </header>
+
+    <div class="status-bar">
+        <div class="status-fill"></div>
+    </div>
+
+    <a href="https://docs.google.com/spreadsheets/d/1gaY8G1-gSC49Pi7MRy_0MbDeVtGAo2GR5l7dlB9SA5w/edit?usp=drivesdk" class="queue-btn-dashed">
+        <i class="fa-solid fa-magnifying-glass"></i> เช็คคิวงานที่นี่ คลิ๊ก
+    </a>
+
+    <div class="container">
+        <section>
+            <h2>🎨 งานที่รับทำ</h2>
+            <ul style="columns: 2;">
+                <li>เว็บแอพพรีเมี่ยม</li>
+                <li>เว็บรับเติมเกมส์</li>
+                <li>เว็บรับทำป้าย</li>
+                <li>ป้ายแนวออโรร่า</li>
+                <li>รันบอทกลุ่มไลน์</li>
+                <li>ฟาร์ม Heartopia</li>
+            </ul>
+            <div class="grid-links">
+                <a href="https://drive.google.com/drive/folders/13bU8sGrhO73votsNlZhMBZ--XgLu7Y5c" class="link-card">⭐️ ตัวอย่างงาน</a>
+                <a href="https://linkbio.co/OceanJellyVinz" class="link-card">⭐️ ตัวอย่างกลุ่ม</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>🌸 เลือกของสำหรับทำป้าย</h2>
+            <div class="grid-links">
+                <a href="https://drive.google.com/drive/folders/1RR2P0sT0a6EWbyMIR1KZEG8Goy8Wxe2n" class="link-card">🎀 เลือกบล็อก</a>
+                <a href="https://drive.google.com/drive/folders/1k-MmbmTeyrRiWdSD77LZPfw4tEprHQoj" class="link-card">🎀 ฟอนต์หัวป้าย</a>
+                <a href="https://drive.google.com/drive/folders/1hU5vtS5s9xDItgpfKxTnsYcl3ADlp62_" class="link-card">🎀 เลือกตูน</a>
+            </div>
+        </section>
+
+        </div>
+
+    <script>
+        // Animation ฟองอากาศ
+        function createBubble() {
+            const bubbles = document.getElementById('bubbles');
+            const bubble = document.createElement('span');
+            bubble.style.position = 'absolute';
+            bubble.style.width = Math.random() * 20 + 'px';
+            bubble.style.height = bubble.style.width;
+            bubble.style.background = 'rgba(255,255,255,0.1)';
+            bubble.style.borderRadius = '50%';
+            bubble.style.left = Math.random() * 100 + '%';
+            bubble.style.bottom = '-50px';
+            bubble.style.animation = `rise ${Math.random() * 5 + 5}s linear infinite`;
+            bubbles.appendChild(bubble);
+            setTimeout(() => { bubble.remove(); }, 10000);
+        }
+        setInterval(createBubble, 500);
+
+        const style = document.createElement('style');
+        style.innerHTML = `@keyframes rise { to { transform: translateY(-100vh); opacity: 0; } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+        <section>
+            <h2>📌 เรทราคาเว็บ & บอทไลน์</h2>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div>
+                    <h4 style="color:var(--neon-blue)">🌐 เว็บไซต์</h4>
+                    <ul class="price-list">
+                        <li><span>เริ่มต้น</span> <span>139.-</span></li>
+                        <li><span>รายละเอียดเยอะ</span> <span>169.-</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:var(--neon-blue)">🤖 บอทไลน์</h4>
+                    <ul class="price-list">
+                        <li><span>พกเมลมา</span> <span>25.-</span></li>
+                        <li><span>เมลร้าน</span> <span>40.-</span></li>
+                    </ul>
+                    <small>*แก้ไขฟรี ดูแลตลอดชีพ</small>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>📌 เรทราคาฟาร์มของ Heartopia</h2>
+            <ul class="price-list">
+                <li><span>เห็ดคละ (100)</span> <span>20.-</span></li>
+                <li><span>เห็ดเลือกชนิด (100)</span> <span>25.-</span></li>
+                <li><span>เห็ดทรัฟเฟิล (100)</span> <span>40.-</span></li>
+                <li><span>ภารกิจรายวัน</span> <span>15.-</span></li>
+                <li><span>รายอาทิตย์ / รายเดือน</span> <span>100.- / 389.-</span></li>
+            </ul>
+            <h4 style="color:var(--neon-blue)">เลเวลตัวละคร</h4>
+            <div style="columns: 2; font-size: 0.85rem;">
+                <ul class="price-list">
+                    <li><span>Lv.1 - 5</span> <span>40 - 160.-</span></li>
+                    <li><span>Lv.6 - 10</span> <span>220 - 550.-</span></li>
+                    <li><span>Lv.11 - 14</span> <span>750 - 1250.-</span></li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>📌 เรทราคาป้าย (แยกตามสไตล์)</h2>
+            <p><small>🍒 สามารถ+กำไรได้ / สั่งใช้เองใช้เรทตัวแทนได้</small></p>
+            
+            <details>
+                <summary style="color:var(--neon-blue); cursor:pointer;">💭 แนวเฮด / แนวน่ารัก</summary>
+                <ul class="price-list">
+                    <li><span>ลายน้ำคำ/ตูน</span> <span>39.- / 59.-</span></li>
+                    <li><span>ป้ายทั่วไป/เติมเกม</span> <span>59.- / 79.-</span></li>
+                    <li><span>ป้ายเปิด-ปิดคู่</span> <span>100.- / 150.-</span></li>
+                </ul>
+            </details>
+
+            <details style="margin-top:10px;">
+                <summary style="color:var(--neon-blue); cursor:pointer;">🌟 แนวออโรร่า (Aurora)</summary>
+                <ul class="price-list">
+                    <li><span>ลายน้ำคำ/ตูน</span> <span>79.- / 89.-</span></li>
+                    <li><span>ป้ายทั่วไป/เติมเกม</span> <span>99.-</span></li>
+                    <li><span>ป้ายเปิด-ปิดคู่/เซทปก</span> <span>189.-</span></li>
+                </ul>
+            </details>
+        </section>
+
+        <section>
+            <h2>📋 เงื่อนไขการสั่งงาน</h2>
+            <p>∙ งานเว็บปกติ 4-8 ชม. (ตามคิว)</p>
+            <p>∙ งานป้าย 1-3 วัน</p>
+            <p style="color:var(--jellyfish-pink);">∙ งานเร่ง ×2 ของราคา</p>
+            
+            <div class="grid-links">
+                <a href="https://www.facebook.com/share/1N1NKLb2nn/" class="link-card" style="background:#1877f2"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                <a href="https://lin.ee/65YznXK" class="link-card" style="background:#00b900"><i class="fa-brands fa-line"></i> Line Official</a>
+            </div>
+        </section>
